@@ -1,0 +1,356 @@
+ORIGO.EXE.html
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORIGO.EXE</title>
+
+    <style>
+        /* =========================
+           CONFIGURATION GÉNÉRALE
+        ========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050505;
+            color: #d6d6d6;
+            font-family: "Courier New", monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* =========================
+           EFFET DE BRUIT
+        ========================== */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+            z-index: 10;
+        }
+
+        /* =========================
+           SÉLECTEUR DE LANGUE
+        ========================== */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+        }
+
+        .language-selector select {
+            background: #050505;
+            color: #999;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .language-selector select:hover {
+            border-color: #777;
+            color: #eee;
+        }
+
+        /* =========================
+           CONTENEUR PRINCIPAL
+        ========================== */
+        .container {
+            width: 90%;
+            max-width: 850px;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* =========================
+           PETIT IDENTIFIANT
+        ========================== */
+        .id {
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+            animation: appear 2s ease forwards;
+        }
+
+        /* =========================
+           TITRE
+        ========================== */
+        h1 {
+            font-size: clamp(50px, 10vw, 100px);
+            font-weight: 400;
+            letter-spacing: 18px;
+            color: #eeeeee;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        /* =========================
+           LIGNE
+        ========================== */
+        .line {
+            width: 80px;
+            height: 1px;
+            background: #555;
+            margin: 0 auto 35px;
+        }
+
+        /* =========================
+           TEXTE
+        ========================== */
+        .message {
+            color: #999;
+            font-size: 15px;
+            line-height: 2;
+            max-width: 600px;
+            margin: auto;
+            animation: fadeIn 3s ease forwards;
+        }
+
+        .warning {
+            color: #d0d0d0;
+            margin-top: 25px;
+        }
+
+        /* =========================
+           BOUTON
+        ========================== */
+        .enter {
+            display: inline-block;
+            margin-top: 45px;
+            padding: 14px 35px;
+            border: 1px solid #555;
+            color: #d6d6d6;
+            text-decoration: none;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .enter:hover {
+            background: #eeeeee;
+            color: #050505;
+            border-color: #eeeeee;
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+        }
+
+        /* =========================
+           PETIT TEXTE EN BAS
+        ========================== */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #333;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                letter-spacing: 8px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         SÉLECTEUR DE LANGUE
+    ========================== -->
+
+    <div class="language-selector">
+        <select id="language" onchange="changeLanguage()">
+            <option value="fr">FR — Français</option>
+            <option value="en">EN — English</option>
+            <option value="es">ES — Español</option>
+            <option value="zh">ZH — 中文</option>
+            <option value="ko">KO — 한국어</option>
+            <option value="ja">JA — 日本語</option>
+        </select>
+    </div>
+
+    <!-- =========================
+         CONTENU PRINCIPAL
+    ========================== -->
+
+    <main class="container">
+
+        <div class="id">
+            PROJECT NULL // 001
+        </div>
+
+        <h1>ORIGO.EXE</h1>
+
+        <div class="line"></div>
+
+        <div class="message">
+
+            <p id="text1">
+                Si vous avez trouvé cette page,<br>
+                vous n'étiez pas censé la trouver.
+            </p>
+
+            <p class="warning" id="text2">
+                Tout ce dont vous avez besoin est déjà ici.
+            </p>
+
+            <p class="warning" id="text3">
+                Vous devez simplement savoir où chercher.
+            </p>
+
+        </div>
+
+        <a href="thebegening.html" class="enter" id="begin">
+            COMMENCER
+        </a>
+
+    </main>
+
+    <div class="footer" id="connection">
+        CONNEXION : UNKNOW
+    </div>
+
+
+    <!-- =========================
+         SYSTÈME DE TRADUCTION
+    ========================== -->
+
+    <script>
+
+        const translations = {
+
+            fr: {
+                text1: "Si vous avez trouvé cette page,<br>vous n'étiez pas censé la trouver.",
+                text2: "Tout ce dont vous avez besoin est déjà ici.",
+                text3: "Vous devez simplement savoir où chercher.",
+                begin: "COMMENCER",
+                connection: "CONNEXION : INCONNUE"
+            },
+
+            en: {
+                text1: "If you found this page,<br>you were not supposed to.",
+                text2: "Everything you need is already here.",
+                text3: "You just need to know where to look.",
+                begin: "BEGIN",
+                connection: "CONNECTION: UNKNOWN"
+            },
+
+            es: {
+                text1: "Si encontraste esta página,<br>no se suponía que debieras encontrarla.",
+                text2: "Todo lo que necesitas ya está aquí.",
+                text3: "Solo tienes que saber dónde buscar.",
+                begin: "COMENZAR",
+                connection: "CONEXIÓN: DESCONOCIDA"
+            },
+
+            zh: {
+                text1: "如果你发现了这个页面，<br>你本不应该发现它。",
+                text2: "你需要的一切都已经在这里。",
+                text3: "你只需要知道该去哪里寻找。",
+                begin: "开始",
+                connection: "连接：未知"
+            },
+
+            ko: {
+                text1: "이 페이지를 발견했다면,<br>당신은 이곳을 발견해서는 안 됐습니다.",
+                text2: "당신에게 필요한 모든 것은 이미 여기에 있습니다.",
+                text3: "어디를 찾아야 하는지만 알면 됩니다.",
+                begin: "시작",
+                connection: "연결: 알 수 없음"
+            },
+
+            ja: {
+                text1: "このページを見つけたのなら、<br>あなたは見つけるはずではなかった。",
+                text2: "必要なものはすべて、すでにここにある。",
+                text3: "あとは、どこを探せばいいかを知るだけだ。",
+                begin: "開始",
+                connection: "接続：不明"
+            }
+
+        };
+
+
+        function changeLanguage() {
+
+            const language = document.getElementById("language").value;
+            const translation = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.getElementById("text1").innerHTML = translation.text1;
+            document.getElementById("text2").innerHTML = translation.text2;
+            document.getElementById("text3").innerHTML = translation.text3;
+            document.getElementById("begin").textContent = translation.begin;
+            document.getElementById("connection").textContent = translation.connection;
+
+        }
+
+    </script>
+
+</body>
+</html>
+```

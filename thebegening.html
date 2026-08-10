@@ -1,0 +1,608 @@
+THEBEGINNG
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORIGO.EXE // 001</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050505;
+            color: #d6d6d6;
+            font-family: "Courier New", monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+            z-index: 10;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            text-align: center;
+            padding: 40px;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .language {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            background: transparent;
+            color: #666;
+            border: 1px solid #333;
+            padding: 7px 10px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+            outline: none;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .language:hover {
+            color: #ddd;
+            border-color: #666;
+        }
+
+        .file {
+            color: #444;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 7vw, 65px);
+            font-weight: 400;
+            letter-spacing: 10px;
+            color: #eeeeee;
+            margin-bottom: 30px;
+        }
+
+        .line {
+            width: 60px;
+            height: 1px;
+            background: #444;
+            margin: 0 auto 35px;
+        }
+
+        .message {
+            color: #999;
+            font-size: 14px;
+            line-height: 2.1;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .message p {
+            margin-bottom: 18px;
+        }
+
+        .clue {
+            color: #d6d6d6;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .follow {
+            margin-top: 25px;
+            color: #555;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .fox {
+            display: inline-block;
+            margin-top: 25px;
+            margin-bottom: 35px;
+            opacity: 0.8;
+            transition: opacity 0.4s ease;
+        }
+
+        .fox img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .fox:hover {
+            opacity: 1;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #292929;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                padding-top: 60px;
+            }
+
+            .language {
+                top: 10px;
+                right: 10px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+
+            .footer {
+                position: static;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <select class="language" id="languageSelector">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="zh">中文</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+    </select>
+
+    <main class="container">
+
+        <div class="file" id="fileText">
+            FILE 001 // RECOVERED
+        </div>
+
+        <h1>
+            ORIGIN
+        </h1>
+
+        <div class="line"></div>
+
+        <div class="message" id="message">
+
+            <p>
+                F<span class="clue">I</span>élicitations.
+            </p>
+
+            <p>
+                Si vous lisez ceci, vous avez déjà franchi
+                la première barrière.
+            </p>
+
+            <p>
+                La plupart des gens abandonnent avant même
+                de commencer.
+            </p>
+
+            <p>
+                Je ne sais pas pourquoi vous êtes encore là.
+            </p>
+
+            <p>
+                J'ai essayé trois fois d'effacer ce qui restait.
+                Trois fois.
+                Cela n'a jamais disparu.
+            </p>
+
+            <p>
+                Certaines choses ne disparaissent jamais.
+            </p>
+
+            <p>
+                Peut-être étiez-vous censé trouver ceci.
+            </p>
+
+            <p>
+                Ou peut-être avez-vous simplement fait
+                votre première erreur.
+            </p>
+
+            <p>
+                Souvenez-vous :
+                rien ici n'a été placé par accident.
+            </p>
+
+            <p>
+                <span class="clue">IROORZ WKH IRA</span>
+            </p>
+
+        </div>
+
+        <div class="follow" id="followText"></div>
+
+        <a
+            class="fox"
+            href="https://drive.google.com/drive/folders/10HFREjTWqHb_UsHUPuTKbC_upwk7rJ0A?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <img
+                src="fox.png"
+                alt="Fox"
+            >
+        </a>
+
+    </main>
+
+    <div class="footer">
+        PROJECT NULL // 001
+    </div>
+
+    <script>
+
+        const translations = {
+
+            fr: {
+                file: "FILE 001 // RECOVERED",
+                follow: "",
+
+                message: `
+                    <p>
+                        F<span class="clue">I</span>élicitations.
+                    </p>
+
+                    <p>
+                        Si vous lisez ceci, vous avez déjà franchi
+                        la première barrière.
+                    </p>
+
+                    <p>
+                        La plupart des gens abandonnent avant même
+                        de commencer.
+                    </p>
+
+                    <p>
+                        Je ne sais pas pourquoi vous êtes encore là.
+                    </p>
+
+                    <p>
+                        J'ai essayé trois fois d'effacer ce qui restait.
+                        Trois fois.
+                        Cela n'a jamais disparu.
+                    </p>
+
+                    <p>
+                        Certaines choses ne disparaissent jamais.
+                    </p>
+
+                    <p>
+                        Peut-être étiez-vous censé trouver ceci.
+                    </p>
+
+                    <p>
+                        Ou peut-être avez-vous simplement fait
+                        votre première erreur.
+                    </p>
+
+                    <p>
+                        Souvenez-vous :
+                        rien ici n'a été placé par accident.
+                    </p>
+
+                    <p>
+                        <span class="clue">IROORZ WKH IRA</span>
+                    </p>
+                `
+            },
+
+            en: {
+                file: "FILE 001 // RECOVERED",
+                follow: "",
+
+                message: `
+                    <p>
+                        Congratulations.
+                    </p>
+
+                    <p>
+                        If you are reading this, you have already
+                        crossed the first barrier.
+                    </p>
+
+                    <p>
+                        Most people stop before they even begin.
+                    </p>
+
+                    <p>
+                        I don't know why you are still here.
+                    </p>
+
+                    <p>
+                        I tried three times to erase what was left.
+                        Three times.
+                        It never disappeared.
+                    </p>
+
+                    <p>
+                        Some things never truly disappear.
+                    </p>
+
+                    <p>
+                        Maybe you were meant to find this.
+                    </p>
+
+                    <p>
+                        Or maybe you have already made
+                        your first mistake.
+                    </p>
+
+                    <p>
+                        Remember:
+                        nothing here was placed by accident.
+                    </p>
+
+                    <p>
+                        <span class="clue">IROORZ WKH IRA</span>
+                    </p>
+                `
+            },
+
+            es: {
+                file: "ARCHIVO 001 // RECUPERADO",
+                follow: "",
+
+                message: `
+                    <p>
+                        Felicidades.
+                    </p>
+
+                    <p>
+                        Si estás leyendo esto, ya has cruzado
+                        la primera barrera.
+                    </p>
+
+                    <p>
+                        La mayoría se detiene antes de empezar.
+                    </p>
+
+                    <p>
+                        No sé por qué sigues aquí.
+                    </p>
+
+                    <p>
+                        Intenté borrarlo tres veces.
+                        Tres veces.
+                        Nunca desapareció.
+                    </p>
+
+                    <p>
+                        Algunas cosas nunca desaparecen realmente.
+                    </p>
+
+                    <p>
+                        Tal vez estabas destinado a encontrar esto.
+                    </p>
+
+                    <p>
+                        O tal vez ya cometiste
+                        tu primer error.
+                    </p>
+
+                    <p>
+                        Recuerda:
+                        nada aquí fue colocado por accidente.
+                    </p>
+
+                    <p>
+                        <span class="clue">IROORZ WKH IRA</span>
+                    </p>
+                `
+            },
+
+            zh: {
+                file: "文件 001 // 已恢复",
+                follow: "FOLLOW THE FOX",
+
+                message: `
+                    <p>
+                        恭喜。
+                    </p>
+
+                    <p>
+                        如果你正在阅读这些文字，
+                        说明你已经通过了第一道屏障。
+                    </p>
+
+                    <p>
+                        大多数人在开始之前就已经放弃了。
+                    </p>
+
+                    <p>
+                        我不知道你为什么还在这里。
+                    </p>
+
+                    <p>
+                        我试过三次删除剩下的一切。
+                        三次。
+                        但它从未真正消失。
+                    </p>
+
+                    <p>
+                        有些东西永远不会真正消失。
+                    </p>
+
+                    <p>
+                        也许你本来就应该找到这里。
+                    </p>
+
+                    <p>
+                        又或者，你已经犯下了第一个错误。
+                    </p>
+
+                    <p>
+                        记住：
+                        这里没有任何东西是偶然出现的。
+                    </p>
+                `
+            },
+
+            ko: {
+                file: "파일 001 // 복구됨",
+                follow: "FOLLOW THE FOX",
+
+                message: `
+                    <p>
+                        축하합니다.
+                    </p>
+
+                    <p>
+                        이 글을 읽고 있다면,
+                        이미 첫 번째 장벽을 통과한 것입니다.
+                    </p>
+
+                    <p>
+                        대부분의 사람들은 시작하기도 전에 포기합니다.
+                    </p>
+
+                    <p>
+                        당신이 왜 아직 여기 있는지는 모르겠습니다.
+                    </p>
+
+                    <p>
+                        남아 있던 것을 세 번이나 지우려고 했습니다.
+                        세 번.
+                        하지만 사라지지 않았습니다.
+                    </p>
+
+                    <p>
+                        어떤 것들은 절대로 완전히 사라지지 않습니다.
+                    </p>
+
+                    <p>
+                        어쩌면 당신은 이것을 발견하도록 되어 있었을지도 모릅니다.
+                    </p>
+
+                    <p>
+                        아니면 이미 첫 번째 실수를 저질렀을 수도 있습니다.
+                    </p>
+
+                    <p>
+                        기억하세요.
+                        이곳에 우연히 놓인 것은 아무것도 없습니다.
+                    </p>
+                `
+            },
+
+            ja: {
+                file: "FILE 001 // RECOVERED",
+                follow: "FOLLOW THE FOX",
+
+                message: `
+                    <p>
+                        おめでとう。
+                    </p>
+
+                    <p>
+                        これを読んでいるということは、
+                        すでに最初の壁を越えたということだ。
+                    </p>
+
+                    <p>
+                        ほとんどの人は始める前に諦める。
+                    </p>
+
+                    <p>
+                        なぜまだここにいるのか、私には分からない。
+                    </p>
+
+                    <p>
+                        残されたものを三回消そうとした。
+                        三回。
+                        それでも消えなかった。
+                    </p>
+
+                    <p>
+                        本当に消えることのないものもある。
+                    </p>
+
+                    <p>
+                        もしかすると、君はこれを見つける運命だったのかもしれない。
+                    </p>
+
+                    <p>
+                        それとも、もう最初の間違いを犯したのかもしれない。
+                    </p>
+
+                    <p>
+                        覚えておけ。
+                        ここに偶然置かれたものは何もない。
+                    </p>
+                `
+            }
+
+        };
+
+        const selector =
+            document.getElementById("languageSelector");
+
+        const message =
+            document.getElementById("message");
+
+        const fileText =
+            document.getElementById("fileText");
+
+        const followText =
+            document.getElementById("followText");
+
+        selector.addEventListener("change", function () {
+
+            const language = this.value;
+
+            document.documentElement.lang = language;
+
+            message.innerHTML =
+                translations[language].message;
+
+            fileText.textContent =
+                translations[language].file;
+
+            followText.textContent =
+                translations[language].follow;
+
+        });
+
+    </script>
+
+</body>
+</html>
+

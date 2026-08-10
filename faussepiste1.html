@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIGO.EXE // 001</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    color:#d6d6d6;
+    font-family:"Courier New", monospace;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    z-index:10;
+}
+
+.container{
+    width:90%;
+    max-width:750px;
+    text-align:center;
+    padding:40px;
+    animation:fadeIn 2s ease forwards;
+}
+
+.language{
+    position:fixed;
+    top:20px;
+    right:25px;
+    background:transparent;
+    color:#666;
+    border:1px solid #333;
+    padding:7px 10px;
+    font-family:"Courier New", monospace;
+    font-size:11px;
+    cursor:pointer;
+    outline:none;
+    z-index:20;
+}
+
+.language:hover{
+    color:#ddd;
+    border-color:#666;
+}
+
+.file{
+    color:#444;
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:35px;
+}
+
+h1{
+    font-size:clamp(35px,7vw,65px);
+    font-weight:400;
+    letter-spacing:10px;
+    color:#eee;
+    margin-bottom:30px;
+}
+
+.line{
+    width:60px;
+    height:1px;
+    background:#444;
+    margin:0 auto 35px;
+}
+
+.message{
+    color:#999;
+    font-size:14px;
+    line-height:2.1;
+    max-width:600px;
+    margin:auto;
+}
+
+.message p{
+    margin-bottom:18px;
+}
+
+.follow{
+    margin-top:25px;
+    color:#555;
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+.fox{
+    display:inline-block;
+    margin-top:25px;
+    margin-bottom:35px;
+    opacity:.8;
+    transition:opacity .4s ease;
+}
+
+.fox:hover{
+    opacity:1;
+}
+
+.fox img{
+    width:85px;
+    height:85px;
+    object-fit:contain;
+}
+
+.footer{
+    position:fixed;
+    bottom:20px;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:#292929;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+
+.container{
+    padding:20px;
+    padding-top:60px;
+}
+
+.language{
+    top:10px;
+    right:10px;
+}
+
+.message{
+    font-size:13px;
+}
+
+.footer{
+    position:static;
+    margin-bottom:15px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<select id="languageSelector" class="language">
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+    <option value="es">ES</option>
+    <option value="zh">中文</option>
+    <option value="ko">한국어</option>
+    <option value="ja">日本語</option>
+</select>
+
+<main class="container">
+
+<div class="file" id="fileText">
+FILE 001 // RECOVERED
+</div>
+
+<h1>ORIGIN</h1>
+
+<div class="line"></div>
+
+<div class="message" id="message">
+
+<p>Si tu t'es rendu jusqu'ici, sache que :</p>
+
+<p>Chaque détail se cache dans les recoins les plus sombres d'une image.</p>
+
+</div>
+
+<a href="#" class="fox">
+<img src="fox.png" alt="Fox">
+</a>
+
+<div class="follow" id="followText"></div>
+
+</main>
+
+<div class="footer">
+ORIGO.EXE
+</div>
+
+<script>
+
+const translations = {
+
+fr:{
+    file:"FILE 001 // RECOVERED",
+    follow:"",
+    message:`
+<p>Si tu t'es rendu jusqu'ici, sache que :</p>
+
+<p>Chaque détail se cache dans les recoins les plus sombres d'une image.</p>
+`
+},
+
+en:{
+    file:"FILE 001 // RECOVERED",
+    follow:"",
+    message:`
+
+<p>If you've made it this far, know that :</p>
+
+<p>Every detail is hidden in the darkest corners of an image.</p>
+
+`
+},
+
+es:{    file:"ARCHIVO 001 // RECUPERADO",
+    follow:"",
+    message:`
+
+<p>Si has llegado hasta aquí, debes saber que:</p>
+
+<p>Cada detalle se esconde en los rincones más oscuros de una imagen.</p>
+
+`
+},
+
+zh:{
+    file:"文件 001 // 已恢复",
+    follow:"",
+    message:`
+
+<p>如果你已经走到了这里，请记住：</p>
+
+<p>每一个细节都隐藏在一张图片最黑暗的角落里。</p>
+
+`
+},
+
+ko:{
+    file:"파일 001 // 복구됨",
+    follow:"",
+    message:`
+
+<p>여기까지 도달했다면, 기억해:</p>
+
+<p>모든 단서는 한 장의 이미지 가장 어두운 구석에 숨어 있다.</p>
+
+`
+},
+
+ja:{
+    file:"ファイル 001 // 復元済み",
+    follow:"",
+    message:`
+
+<p>ここまでたどり着いたのなら、覚えておいて。</p>
+
+<p>すべての手がかりは、一枚の画像の最も暗い隅に隠されている。</p>
+
+`
+}
+
+};
+
+const selector = document.getElementById("languageSelector");
+const message = document.getElementById("message");
+const fileText = document.getElementById("fileText");
+const followText = document.getElementById("followText");
+
+selector.addEventListener("change", function () {
+
+    const language = this.value;
+
+    document.documentElement.lang = language;
+
+    message.innerHTML = translations[language].message;
+    fileText.textContent = translations[language].file;
+    followText.textContent = translations[language].follow;
+
+});
+
+</script>
+
+</body>
+</html>
